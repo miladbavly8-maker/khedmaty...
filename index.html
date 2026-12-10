@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123524">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="خدمتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<title>خدمتي</title>
+<script>/* لو في تسجيل دخول محفوظ: ما تظهرش شاشة الدخول لحظة الريلود */try{if(localStorage.getItem('fdk_token'))document.documentElement.className+=' has-tok'}catch(e){}</script>
+<style>html.has-tok #auth{display:none}</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="seasons.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* قسم "الكتاب المقدس" (النص الكامل) — ملف مستقل، مفيش أي تعديل على style.css */
+.nav[data-s="bibtext"] i{background:linear-gradient(135deg,var(--amber),var(--teal))}
+#side{overflow-y:auto}
+
+#s-bibtext{--bt-fs:24px}
+.bt-search{display:flex;gap:8px;margin-bottom:6px}
+.bt-search input{flex:1}
+.bt-hint{font-size:12px;color:var(--soft);margin:0 4px 14px}
+.bt-ctl{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-bottom:10px}
+.bt-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.bt-tools .btn{padding:9px 14px}
+.bt-tools .btn:disabled{opacity:.4;cursor:not-allowed}
+.bt-sp{flex:1}
+.bt-fs{min-width:44px;text-align:center;color:var(--soft);font-size:13px}
+
+.bt-tabs{display:flex;gap:8px;margin-bottom:14px}
+.bt-tab{flex:1;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:12px;border-radius:14px;font-weight:700;font-size:15px}
+.bt-tab.on{background:linear-gradient(90deg,var(--amber),var(--pink));color:#1a1040;border-color:transparent}
+
+.bt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bt-book{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:12px 14px;border-radius:16px;font-weight:700;font-size:15px;transition:transform .15s,border-color .15s}
+.bt-book small{color:var(--soft);font-weight:400;font-size:12px}
+.bt-book:hover{transform:translateY(-2px);border-color:var(--amber)}
+.bt-cgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.bt-chap{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:14px 0;border-radius:14px;font-weight:700;font-size:16px}
+.bt-chap:hover{border-color:var(--teal);background:rgba(46,230,197,.12)}
+.bt-crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bt-crumb h3{font-size:26px;color:var(--amber)}
+
+.bt-msg{text-align:center;color:var(--soft);padding:34px 10px;font-size:15px;line-height:1.9}
+.bt-msg.err{color:#ffb4b4}
+.bt-prog{height:8px;border-radius:8px;background:var(--glass);border:1px solid var(--line);overflow:hidden;max-width:320px;margin:12px auto 0}
+.bt-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .2s}
+
+/* القراءة */
+.bt-read{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px 18px 10px;backdrop-filter:blur(8px)}
+.bt-rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.bt-rh h3{font-size:28px;color:var(--amber)}
+.bt-h{font-family:'Aref Ruqaa','Cairo',serif;color:var(--amber);font-size:calc(var(--bt-fs) * .9);text-align:center;margin:22px 0 6px}
+.bt-sup{font-family:'Amiri','Cairo',serif;color:var(--soft);font-size:calc(var(--bt-fs) * .78);text-align:center;margin:12px 0 6px;line-height:2}
+.bt-vs{margin:0;padding:3px 8px;border-radius:12px;cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.bt-vs:hover{background:rgba(255,255,255,.05)}
+.bt-vs.sel{background:rgba(46,230,197,.16);box-shadow:inset 3px 0 0 var(--teal)}
+.bt-vs.flash{animation:btflash 2.4s ease-out}
+@keyframes btflash{0%,40%{background:rgba(255,200,87,.35)}100%{background:transparent}}
+.bt-n{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;margin-inline-end:.55em;padding:0 .3em;font-family:'Cairo',sans-serif;font-size:calc(var(--bt-fs) * .5);font-weight:700;border-radius:20px;background:rgba(255,200,87,.18);color:var(--amber);vertical-align:middle}
+.bt-t{font-family:'Amiri','Scheherazade New','Cairo',serif;font-size:var(--bt-fs);line-height:2.15;color:var(--ink)}
+.bt-nav2{display:flex;gap:10px;margin-top:16px}
+.bt-nav2 .btn{flex:1}
+.bt-nav2 .btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* وضع الورق (للقراءة في الشمس) */
+.bt-read.paper{background:#fffaf0;border-color:#e6d9bd}
+.bt-read.paper .bt-t{color:#2b2118}
+.bt-read.paper .bt-h,.bt-read.paper .bt-rh h3{color:#9a4b00}
+.bt-read.paper .bt-sup{color:#6b5a45}
+.bt-read.paper .bt-n{background:#f1e0b8;color:#7a4300}
+.bt-read.paper .bt-vs:hover{background:rgba(0,0,0,.04)}
+.bt-read.paper .bt-vs.sel{background:rgba(46,150,130,.16)}
+
+/* نتائج البحث */
+.bt-res{display:block;width:100%;text-align:right;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:12px 14px;border-radius:16px;margin-bottom:10px}
+.bt-res:hover{border-color:var(--teal)}
+.bt-res b{display:block;color:var(--amber);font-size:14px;margin-bottom:4px}
+.bt-res span{font-family:'Amiri','Cairo',serif;font-size:20px;line-height:2}
+.bt-hit{background:rgba(255,200,87,.35);color:inherit;border-radius:4px;padding:0 2px}
+
+/* شريط نسخ الآيات المحددة */
+.bt-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;z-index:35;background:rgba(26,16,64,.96);border:1px solid var(--line);padding:10px 14px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.bt-bar.on{display:flex}
+.bt-bar span{color:var(--soft);font-size:13px;white-space:nowrap}
+.bt-bar .btn{padding:9px 14px}
+
+@media(max-width:560px){
+  .bt-ctl{grid-template-columns:1fr}
+  .bt-tools .btn{flex:1}
+  .bt-sp{display:none}
+  .bt-grid{grid-template-columns:repeat(2,1fr)}
+  .bt-cgrid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}
+  .bt-read{padding:14px 10px 6px}
+}
+</style>
+<link rel="stylesheet" href="christmas.css?v=2">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<button id="menuBtn" aria-label="القائمة">☰</button>
+<div id="shade"></div>
+<aside id="side">
+  <div class="brand"><h2>✝ خدمتي</h2><small>خدمة المحبة والمتابعة</small></div>
+  <button class="nav on" data-s="home"><i>🏠</i>الترحيب</button>
+  <button class="nav" data-s="tasks"><i>🎯</i>مهام الأسبوع</button>
+  <button class="nav" data-s="reg"><i>📖</i>سجل الافتقاد</button>
+  <button class="nav" data-s="garden"><i>🌳</i>جنينة الثمار</button>
+  <button class="nav" data-s="bible"><i>📜</i>الإنجيل</button>
+  <button class="nav" data-s="bibtext"><i>📖</i>الكتاب المقدس</button>
+  <button class="nav" data-s="prof"><i>👤</i>البروفايل</button>
+  <button class="nav" data-s="form"><i>⚽</i>تشكيلة الشهر</button>
+  <button class="nav" data-s="accts" style="display:none"><i>👥</i>الحسابات</button>
+  <button class="nav" data-s="stats" style="display:none"><i>📈</i>إحصائيات الخدمة</button>
+  <button class="btn ghost" id="noteBtn" style="margin-top:8px">🔔 إشعاراتي <span id="noteN" class="noteN"></span></button>
+  <button id="lockBtn">🛡️ أنا أدمن</button>
+  <button class="btn ghost" id="logoutBtn" style="margin-top:8px">🚪 خروج</button>
+</aside>
+
+<div id="auth"><div class="abox">
+  <div class="acr">✝️</div><h2>خدمتي</h2>
+  <div class="atabs" id="atabs"><button class="atab on" data-m="login">دخول</button><button class="atab" data-m="signup">حساب جديد</button></div>
+  <div class="f" id="f_name" style="display:none"><label>الاسم</label><input id="a_name" autocomplete="name"></div>
+  <div class="f" id="f_bday" style="display:none"><label>تاريخ الميلاد (مطلوب)</label><input type="date" id="a_bday" min="1930-01-01"></div>
+  <div class="f" id="f_user"><label>الجيميل</label><input type="email" id="a_user" dir="ltr" placeholder="example@gmail.com" autocomplete="username"></div>
+  <div class="f" id="f_code" style="display:none"><label>الكود اللي وصلك (إيميل / إشعار)</label><input id="a_code" dir="ltr" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+  <div class="f" id="f_pass"><label id="a_passlbl">كلمة السر</label><input type="password" id="a_pass" autocomplete="current-password"></div>
+  <div id="a_msg" class="amsg"></div>
+  <button class="btn" id="a_ok" style="width:100%;margin-top:6px">دخول</button>
+  <button class="btn ghost" id="a_forgot" style="width:100%;margin-top:8px">نسيت كلمة السر؟</button>
+  <button class="btn ghost" id="a_back" style="width:100%;margin-top:8px;display:none">رجوع</button>
+</div></div>
+
+<main>
+<div id="conn">تعذّر الاتصال بجوجل شيت. تأكد من رابط API وإعدادات النشر.</div>
+
+<section class="sec on" id="s-home">
+  <div class="hero">
+    <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span><span class="shape s4"></span>
+    <div class="cross">✝️</div>
+    <h1>مرحباً بك في خدمتي</h1>
+    <p>تقدر تشوف كل الأقسام من الشريط الجانبي</p>
+    <button class="cta" id="startBtn">ابدأ من السجل</button>
+    <div class="stats" id="stats"></div>
+    <div id="bdays"></div>
+  </div>
+</section>
+
+<section class="sec" id="s-tasks">
+  <div class="ttl"><h2>🎯 مهام الأسبوع</h2><span class="badge" id="wkRange"></span><button class="btn adm-only" id="addTBtn" style="display:none;margin-inline-start:auto">➕ إضافة مهمة</button></div>
+  <div class="wk" id="wkBox"></div>
+  <div class="grid" id="taskList"></div>
+  <div id="nextTasks"></div>
+</section>
+
+<section class="sec" id="s-reg">
+  <div class="ttl"><h2>📖 سجل الافتقاد</h2><button class="btn adm-only" id="addPBtn" style="display:none;margin-inline-start:auto">➕ إضافة فرد</button></div>
+  <div id="bdayReg"></div>
+  <div class="bar"><input id="q" placeholder="بحث بالاسم أو الرقم..."></div>
+  <div class="ttl"><h3>🔴 لسه محتاجين افتقاد</h3><span class="badge" id="pc">0</span></div>
+  <div class="grid" id="gp"></div>
+  <div class="ttl"><h3>🟢 تم افتقادهم</h3><span class="badge" id="dc">0</span></div>
+  <div class="grid" id="gd"></div>
+</section>
+
+<section class="sec" id="s-garden">
+  <div class="ttl"><h2>🌳 جنينة الثمار</h2></div>
+  <div class="bar"><select id="gsel"></select><select id="gmsel"></select></div>
+  <div class="stats" id="gSum" style="margin:0 0 14px"></div>
+  <div class="garden" id="garden"></div>
+  <div class="ttl" style="margin-top:22px"><h3>📊 إحصائيات الشهر</h3></div>
+  <div class="pc" id="gStats"></div>
+</section>
+
+<section class="sec" id="s-bible">
+  <div class="ttl"><h2>📜 الإنجيل</h2><span class="badge">الكتاب المقدس</span></div>
+  <div class="bibbar"><select id="bibBook" aria-label="السفر"></select><select id="bibChap" aria-label="الأصحاح"></select></div>
+  <div class="bibctl">
+    <button class="btn ghost" id="bibPrev">▶ السابق</button>
+    <button class="btn ghost" id="bibNext">التالي ◀</button>
+    <span class="bibpg">صفحة <input id="bibNum" type="number" inputmode="numeric" min="1" max="1383"> <span id="bibOf"></span></span>
+    <span class="bibsp"></span>
+    <button class="btn ghost" id="bibZout" aria-label="تصغير">➖</button><span id="bibZoom">100%</span><button class="btn ghost" id="bibZin" aria-label="تكبير">➕</button>
+    <button class="btn ghost" id="bibNight">🌙 ليلي</button>
+  </div>
+  <div id="bibWrap"><div id="bibMsg"></div><canvas id="bibCanvas"></canvas></div>
+  <div class="bibnav2"><button class="btn ghost" onclick="document.getElementById('bibPrev').click()">▶ السابق</button><button class="btn ghost" onclick="document.getElementById('bibNext').click()">التالي ◀</button></div>
+</section>
+
+<section class="sec" id="s-bibtext">
+  <div class="ttl"><h2>📜 الإنجيل</h2><span class="badge">النص الكامل</span></div>
+  <div id="btApp"></div>
+</section>
+
+<section class="sec" id="s-prof">
+  <div class="ttl"><h2>👤 البروفايل</h2></div>
+  <div class="bar"><select id="psel"></select></div>
+  <div id="profBox"></div>
+</section>
+
+<section class="sec" id="s-form">
+  <div class="ttl"><h2>⚽ تشكيلة الشهر</h2></div>
+  <div class="bar"><select id="msel"></select></div>
+  <div class="pitch" id="pitch"></div>
+</section>
+<section class="sec" id="s-accts">
+  <div class="ttl"><h2>👥 الحسابات</h2><span class="badge" id="acCount">0</span></div>
+  <div class="bar"><input id="acq" placeholder="بحث بالاسم أو الإيميل..."></div>
+  <div class="grid" id="acList"></div>
+</section>
+<section class="sec" id="s-stats">
+  <div class="ttl"><h2>📈 إحصائيات الخدمة</h2><span class="badge" id="stCount">0</span></div>
+  <div class="bar"><select id="stf"><option value="all">الكل</option><option value="r">🔴 محتاجين متابعة</option><option value="y">🟡 تحذير</option><option value="g">🟢 تمام</option></select></div>
+  <div class="stats" id="stSum" style="margin:0 0 10px"></div>
+  <div class="stlg" id="stLg"></div>
+  <div class="grid" id="stList"></div>
+</section>
+<section class="sec" id="s-notify">
+  <div class="ttl"><h2>🔔 الإشعارات</h2></div>
+  <div class="pc"><h3>إرسال إشعار (للأدمن)</h3>
+    <div class="f" style="margin-top:10px"><label>إلى</label><select id="n_to"><option value="all">الكل</option></select></div>
+    <div class="f"><label>الرسالة</label><textarea id="n_msg"></textarea></div>
+    <button class="btn" id="sendBtn">🔔 إرسال</button></div>
+</section>
+</main>
+
+<div id="mov"><div id="mbody"></div></div>
+<div id="toast"></div>
+
+<script src="script.js?v=11"></script>
+<script src="chatbot-widget.js?v=1" data-api="https://script.google.com/macros/s/AKfycbxPJ2ZHh46kOmEQs5jqAZ9lLJGnBfT8hF7w8_C_PrGabjq6M1oqFgMwQ5XrrT8eWkp5-Q/exec" data-title="مساعد الخدمة"></script>
+<script src="seasons.js"></script>
+<script src="christmas.js?v=1"></script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<script>
+/* قسم "الكتاب المقدس" — النص الكامل (عهد قديم / عهد جديد ← أسفار ← أصحاحات ← آيات)
+   ملف مستقل: مش بيعدّل ولا بيلمس أي حاجة في script.js. البيانات في مجلد bible-data/ */
+(function(){
+'use strict';
+var SCR=document.currentScript;
+var BASE=(SCR&&SCR.src)?SCR.src.replace(/[^\/]*$/,''):'';
+var VER='1';
+var sec=document.getElementById('s-bibtext'),app=document.getElementById('btApp');
+if(!sec||!app)return;
+
+var BOOKS=[],TESTS=[],inited=false,loadingBook={},allLoaded=false;
+var st={b:null,c:null,fs:24,paper:false,tab:0};
+var sel={};            // الآيات المحددة {رقم:true}
+var ui={};             // عناصر الواجهة
+var searchTok=0;       // لإلغاء بحث قديم لو اتعمل بحث جديد
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
+function save(){try{localStorage.setItem('bt_state',JSON.stringify({b:st.b,c:st.c,fs:st.fs,paper:st.paper,tab:st.tab}))}catch(e){}}
+function loadSaved(){try{var s=JSON.parse(localStorage.getItem('bt_state')||'null');if(s){
+  if(typeof s.fs==='number'&&s.fs>=16&&s.fs<=44)st.fs=s.fs;
+  st.paper=!!s.paper;if(s.tab===0||s.tab===1)st.tab=s.tab;
+  if(typeof s.b==='number'&&BOOKS[s.b]){st.b=s.b;if(typeof s.c==='number'&&s.c>=0&&s.c<BOOKS[s.b].ch)st.c=s.c}
+}}catch(e){}}
+function chWord(b){return BOOKS[b].name==='المزامير'?'المزمور':'الأصحاح'}
+
+/* ---------- تحميل البيانات (ملفات JS عادية، بتشتغل حتى لو الصفحة مفتوحة من الجهاز) ---------- */
+function loadScript(src){return new Promise(function(res,rej){
+  var s=document.createElement('script');s.src=src;s.async=true;
+  s.onload=function(){res()};s.onerror=function(){rej(new Error('load '+src))};
+  document.head.appendChild(s)})}
+function loadIndex(){
+  if(window.BT_INDEX)return Promise.resolve();
+  return loadScript(BASE+'bible-data/index.js?v='+VER)}
+function loadBook(i){
+  if(window.BT_DATA&&window.BT_DATA[i])return Promise.resolve();
+  if(loadingBook[i])return loadingBook[i];
+  loadingBook[i]=loadScript(BASE+'bible-data/b'+i+'.js?v='+VER).then(function(){delete loadingBook[i]},function(e){delete loadingBook[i];throw e});
+  return loadingBook[i]}
+function bookData(i){return window.BT_DATA&&window.BT_DATA[i]}
+
+/* ---------- بناء الواجهة الثابتة ---------- */
+function build(){
+  clear(app);
+  var s=el('div','bt-search');
+  ui.q=el('input');ui.q.id='btQ';ui.q.type='search';ui.q.placeholder='ابحث بكلمة أو بمرجع (مثال: يوحنا 3:16)';ui.q.setAttribute('aria-label','بحث');
+  ui.go=el('button','btn','🔍 بحث');ui.go.id='btGo';
+  s.appendChild(ui.q);s.appendChild(ui.go);app.appendChild(s);
+  app.appendChild(el('div','bt-hint','اكتب مرجع زي «مزمور 23» أو «يوحنا 3:16» عشان تروح له علطول، أو اكتب كلمة وهيدوّر في الكتاب كله (من غير ما يهم التشكيل).'));
+
+  var c=el('div','bt-ctl');
+  ui.book=el('select');ui.book.id='btBook';ui.book.setAttribute('aria-label','السفر');
+  ui.ch=el('select');ui.ch.id='btCh';ui.ch.setAttribute('aria-label','الأصحاح');
+  c.appendChild(ui.book);c.appendChild(ui.ch);app.appendChild(c);
+  var o=el('option','','اختر السفر…');o.value='';ui.book.appendChild(o);
+  TESTS.forEach(function(t,ti){
+    var g=document.createElement('optgroup');g.label=t.n;
+    t.b.forEach(function(b){var op=el('option','',b[1]);op.value=String(b[0]);g.appendChild(op)});
+    ui.book.appendChild(g)});
+
+  var t=el('div','bt-tools');
+  ui.prev=el('button','btn ghost','▶ السابق');ui.next=el('button','btn ghost','التالي ◀');
+  ui.zo=el('button','btn ghost','➖');ui.zo.setAttribute('aria-label','تصغير');
+  ui.fs=el('span','bt-fs','');
+  ui.zi=el('button','btn ghost','➕');ui.zi.setAttribute('aria-label','تكبير');
+  ui.paper=el('button','btn ghost','☀️ ورقي');
+  t.appendChild(ui.prev);t.appendChild(ui.next);t.appendChild(el('span','bt-sp'));
+  t.appendChild(ui.zo);t.appendChild(ui.fs);t.appendChild(ui.zi);t.appendChild(ui.paper);
+  app.appendChild(t);
+
+  ui.main=el('div');ui.main.id='btMain';app.appendChild(ui.main);
+
+  ui.bar=el('div','bt-bar');
+  ui.barN=el('span');ui.copy=el('button','btn','📋 نسخ');ui.clr=el('button','btn ghost','✖ إلغاء');
+  ui.bar.appendChild(ui.barN);ui.bar.appendChild(ui.copy);ui.bar.appendChild(ui.clr);
+  sec.appendChild(ui.bar);
+
+  ui.go.onclick=doSearch;
+  ui.q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doSearch()}});
+  ui.book.onchange=function(){var v=ui.book.value;if(v==='')return goHome();showChapters(+v)};
+  ui.ch.onchange=function(){if(st.b!=null&&ui.ch.value!=='')openChapter(st.b,+ui.ch.value)};
+  ui.prev.onclick=function(){step(-1)};ui.next.onclick=function(){step(1)};
+  ui.zi.onclick=function(){zoom(2)};ui.zo.onclick=function(){zoom(-2)};
+  ui.paper.onclick=function(){st.paper=!st.paper;applyView();save()};
+  ui.copy.onclick=copySel;ui.clr.onclick=clearSel;
+  document.addEventListener('keydown',function(e){
+    if(!sec.classList.contains('on')||st.c==null||!ui.reader)return;
+    var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA')return;
+    if(e.key==='ArrowLeft'){step(1)}else if(e.key==='ArrowRight'){step(-1)}else if(e.key==='Escape'){clearSel()}
+  });
+  applyView();
+}
+function applyView(){
+  app.style.setProperty('--bt-fs',st.fs+'px');
+  sec.style.setProperty('--bt-fs',st.fs+'px');
+  ui.fs.textContent=st.fs+'px';
+  ui.paper.textContent=st.paper?'🌙 داكن':'☀️ ورقي';
+  if(ui.reader)ui.reader.classList.toggle('paper',st.paper);
+}
+function zoom(d){st.fs=Math.max(16,Math.min(44,st.fs+d));applyView();save()}
+
+/* ---------- الصفحة الرئيسية: العهدين والأسفار ---------- */
+function goHome(){
+  st.b=null;st.c=null;ui.reader=null;clearSel();save();
+  ui.book.value='';syncCh();syncNav();
+  clear(ui.main);
+  var tabs=el('div','bt-tabs');
+  TESTS.forEach(function(t,ti){
+    var b=el('button','bt-tab'+(st.tab===ti?' on':''),t.n);
+    b.onclick=function(){st.tab=ti;save();goHome()};tabs.appendChild(b)});
+  ui.main.appendChild(tabs);
+  var g=el('div','bt-grid');
+  TESTS[st.tab].b.forEach(function(b){
+    var x=el('button','bt-book',b[1]);x.appendChild(el('small','',b[2]+(b[1]==='المزامير'?' مزمور':(b[2]===1?' أصحاح':' أصحاح'))));
+    x.onclick=function(){showChapters(b[0])};g.appendChild(x)});
+  ui.main.appendChild(g);
+}
+
+/* ---------- أصحاحات السفر ---------- */
+function showChapters(b){
+  st.b=b;st.c=null;ui.reader=null;clearSel();save();
+  ui.book.value=String(b);syncCh();syncNav();
+  clear(ui.main);
+  var cr=el('div','bt-crumb');
+  var back=el('button','btn ghost','▶ كل الأسفار');back.onclick=goHome;
+  cr.appendChild(back);cr.appendChild(el('h3','',BOOKS[b].name));
+  cr.appendChild(el('span','badge',BOOKS[b].ch+' '+(BOOKS[b].name==='المزامير'?'مزمور':'أصحاح')));
+  ui.main.appendChild(cr);
+  var g=el('div','bt-grid bt-cgrid');
+  for(var i=0;i<BOOKS[b].ch;i++)(function(i){
+    var x=el('button','bt-chap',String(i+1));x.onclick=function(){openChapter(b,i)};g.appendChild(x)})(i);
+  ui.main.appendChild(g);
+}
+function syncCh(){
+  clear(ui.ch);
+  if(st.b==null){var o=el('option','','—');o.value='';ui.ch.appendChild(o);ui.ch.disabled=true;return}
+  ui.ch.disabled=false;
+  var p=el('option','',chWord(st.b)+'…');p.value='';ui.ch.appendChild(p);
+  for(var i=0;i<BOOKS[st.b].ch;i++){var o2=el('option','',chWord(st.b)+' '+(i+1));o2.value=String(i);ui.ch.appendChild(o2)}
+  ui.ch.value=st.c==null?'':String(st.c);
+}
+function pos(b,c,d){ // الأصحاح اللي قبل/بعد (بيعدّي على الأسفار)
+  while(d!==0){
+    if(d>0){if(c+1<BOOKS[b].ch)c++;else if(b+1<BOOKS.length){b++;c=0}else return null;d--}
+    else{if(c>0)c--;else if(b>0){b--;c=BOOKS[b].ch-1}else return null;d++}
+  }
+  return {b:b,c:c}}
+function syncNav(){
+  var has=st.b!=null&&st.c!=null;
+  ui.prev.disabled=!has||!pos(st.b,st.c,-1);
+  ui.next.disabled=!has||!pos(st.b,st.c,1);
+}
+function step(d){if(st.b==null||st.c==null)return;var p=pos(st.b,st.c,d);if(p)openChapter(p.b,p.c)}
+
+/* ---------- قراءة أصحاح ---------- */
+function scrollTop(){var r=app.getBoundingClientRect();window.scrollTo({top:Math.max(0,r.top+window.pageYOffset-70),behavior:'smooth'})}
+function openChapter(b,c,verse){
+  searchTok++;
+  st.b=b;st.c=c;clearSel();save();
+  ui.book.value=String(b);syncCh();syncNav();
+  clear(ui.main);ui.reader=null;
+  ui.main.appendChild(el('div','bt-msg','جارٍ تحميل '+BOOKS[b].name+'…'));
+  loadBook(b).then(function(){
+    if(st.b!==b||st.c!==c)return; // المستخدم راح لمكان تاني
+    renderChapter(b,c,verse);
+    if(verse)flashVerse(verse);else scrollTop();
+  },function(){
+    if(st.b!==b)return;
+    clear(ui.main);
+    var m=el('div','bt-msg err','تعذّر تحميل السفر. تأكد إن مجلد bible-data مرفوع جنب index.html.');
+    var r=el('button','btn','🔄 حاول تاني');r.onclick=function(){openChapter(b,c,verse)};
+    m.appendChild(document.createElement('br'));m.appendChild(r);ui.main.appendChild(m);
+  });
+}
+function renderChapter(b,c,verse){
+  var d=bookData(b).c[c];
+  clear(ui.main);
+  var box=el('div','bt-read'+(st.paper?' paper':''));ui.reader=box;
+  var rh=el('div','bt-rh');rh.appendChild(el('h3','',BOOKS[b].name));
+  rh.appendChild(el('span','badge',chWord(b)+' '+(c+1)));box.appendChild(rh);
+  var HAS=/[\u064B-\u0652]/;
+  d.v.forEach(function(t,i){
+    var n=i+1,h=d.h&&d.h[String(n)];
+    if(h)h.split('\n').forEach(function(line){box.appendChild(el('div',HAS.test(line)?'bt-sup':'bt-h',line))});
+    var p=el('p','bt-vs');p.setAttribute('data-n',String(n));
+    p.appendChild(el('b','bt-n',String(n)));p.appendChild(el('span','bt-t',t));
+    p.onclick=function(){toggleVerse(n,p)};
+    box.appendChild(p);
+  });
+  ui.main.appendChild(box);
+  var nv=el('div','bt-nav2');
+  var pb=el('button','btn ghost','▶ السابق'),nb=el('button','btn ghost','التالي ◀');
+  var pp=pos(b,c,-1),np=pos(b,c,1);
+  pb.disabled=!pp;nb.disabled=!np;
+  if(pp)pb.title=BOOKS[pp.b].name+' '+(pp.c+1);if(np)nb.title=BOOKS[np.b].name+' '+(np.c+1);
+  pb.onclick=function(){step(-1)};nb.onclick=function(){step(1)};
+  nv.appendChild(pb);nv.appendChild(nb);ui.main.appendChild(nv);
+}
+function flashVerse(n){
+  var p=ui.main.querySelector('.bt-vs[data-n="'+n+'"]');if(!p){scrollTop();return}
+  var y=p.getBoundingClientRect().top+window.pageYOffset-130;
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  p.classList.add('flash');setTimeout(function(){p.classList.remove('flash')},2600);
+}
+
+/* ---------- تحديد ونسخ آيات ---------- */
+function toggleVerse(n,p){
+  if(sel[n]){delete sel[n];p.classList.remove('sel')}else{sel[n]=true;p.classList.add('sel')}
+  updBar();
+}
+function selList(){return Object.keys(sel).map(Number).sort(function(a,b){return a-b})}
+function updBar(){var l=selList();ui.bar.classList.toggle('on',l.length>0);ui.barN.textContent=l.length+' '+(l.length===1?'آية':'آيات')}
+function clearSel(){
+  sel={};
+  if(ui.main){var xs=ui.main.querySelectorAll('.bt-vs.sel');for(var i=0;i<xs.length;i++)xs[i].classList.remove('sel')}
+  if(ui.bar)updBar();
+}
+function ranges(l){
+  var out=[],s=l[0],p=l[0];
+  for(var i=1;i<=l.length;i++){
+    if(l[i]===p+1){p=l[i];continue}
+    out.push(s===p?String(s):s+'–'+p);s=l[i];p=l[i]}
+  return out.join('، ')}
+function copySel(){
+  var l=selList();if(!l.length||st.b==null||st.c==null)return;
+  var d=bookData(st.b).c[st.c];
+  var body=l.map(function(n){return d.v[n-1]}).join(' ');
+  var txt=body+'\n— '+BOOKS[st.b].name+' '+(st.c+1)+': '+ranges(l);
+  var done=function(){var o=ui.copy.textContent;ui.copy.textContent='✅ اتنسخ';setTimeout(function(){ui.copy.textContent=o;clearSel()},900)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt,done)})}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  var t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0;top:0';
+  document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done();
+}
+
+/* ---------- البحث ---------- */
+var MK='[\\u064B-\\u065F\\u0670]*';
+function stripMarks(s){return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'')}
+function nz(s){return stripMarks(s).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim()}
+function digits(s){return s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
+function buildRe(q){
+  var CL={'ا':'[اأإآٱ]','أ':'[اأإآٱ]','إ':'[اأإآٱ]','آ':'[اأإآٱ]','ٱ':'[اأإآٱ]','ي':'[يىئ]','ى':'[يىئ]','ئ':'[يىئ]','ه':'[هة]','ة':'[هة]','و':'[وؤ]','ؤ':'[وؤ]'};
+  var chars=stripMarks(q).replace(/\s+/g,' ').trim().split(''),parts=[];
+  chars.forEach(function(ch){
+    if(ch===' ')parts.push('\\s+');
+    else parts.push(CL[ch]||ch.replace(/[.*+?^${}()|[\]\\\/\-]/g,'\\$&'));
+  });
+  return new RegExp(parts.join(MK)+MK,'g');
+}
+var ALIAS={'مزمور':'المزامير','مزامير':'المزامير','تكوين':'التكوين','نشيد':'نشيد الانشاد','اعمال':'اعمال الرسل','رؤيا':'رؤيا يوحنا','روميه':'رومية','عبرانيين':'العبرانيين'};
+function findBook(name){
+  var q=nz(name);if(!q)return -1;
+  if(ALIAS[q])q=nz(ALIAS[q]);
+  var i;
+  for(i=0;i<BOOKS.length;i++)if(nz(BOOKS[i].name)===q)return i;
+  for(i=0;i<BOOKS.length;i++)if(nz(BOOKS[i].name).indexOf(q)>-1)return i;
+  return -1}
+function msg(text,err){clear(ui.main);ui.reader=null;ui.main.appendChild(el('div','bt-msg'+(err?' err':''),text))}
+function doSearch(){
+  var raw=digits(ui.q.value||'').trim();if(!raw)return;
+  var m=raw.match(/^(.+?)\s*(\d+)\s*(?:[:：.،,\-–]\s*(\d+))?\s*$/);
+  if(m){
+    var b=findBook(m[1]);
+    if(b>-1){
+      var c=+m[2]-1,v=m[3]?+m[3]:0;
+      if(c<0||c>=BOOKS[b].ch){showChapters(b);return}
+      openChapter(b,c,v||0);return}
+  }
+  textSearch(raw);
+}
+function loadAll(onp){
+  var ids=BOOKS.map(function(_,i){return i}).filter(function(i){return !bookData(i)}),done=BOOKS.length-ids.length,k=0;
+  return new Promise(function(res,rej){
+    if(!ids.length)return res();
+    var failed=false,active=0;
+    function pump(){
+      if(failed)return;
+      while(active<4&&k<ids.length){
+        var id=ids[k++];active++;
+        loadBook(id).then(function(){active--;done++;onp(done);if(done>=BOOKS.length)res();else pump()},function(e){failed=true;rej(e)});
+      }
+    }
+    pump();
+  });
+}
+function textSearch(raw){
+  var tok=++searchTok;
+  st.c=null;ui.reader=null;clearSel();syncNav();
+  clear(ui.main);
+  var box=el('div','bt-msg');
+  var prog=null;
+  if(!allLoaded){
+    box.appendChild(el('div','','جارٍ تجهيز الكتاب للبحث (أول مرة بس)…'));
+    prog=el('div','bt-prog');var bar=document.createElement('i');prog.appendChild(bar);box.appendChild(prog);
+  }
+  ui.main.appendChild(box);
+  loadAll(function(n){if(bar)bar.style.width=Math.round(n/BOOKS.length*100)+'%'}).then(function(){
+    allLoaded=true;if(tok!==searchTok)return;
+    var re=buildRe(raw);
+    if(!stripMarks(raw)){msg('اكتب كلمة للبحث.');return}
+    var hits=[],MAX=1000;
+    outer:for(var b=0;b<BOOKS.length;b++){
+      var cs=bookData(b).c;
+      for(var c=0;c<cs.length;c++){
+        var vs=cs[c].v;
+        for(var v=0;v<vs.length;v++){
+          re.lastIndex=0;
+          if(re.test(vs[v])){hits.push([b,c,v]);if(hits.length>=MAX)break outer}
+        }
+      }
+    }
+    renderResults(raw,hits,hits.length>=MAX);
+  },function(){if(tok===searchTok)msg('تعذّر تحميل الكتاب للبحث. تأكد إن مجلد bible-data مرفوع.',true)});
+}
+function renderResults(raw,hits,capped){
+  clear(ui.main);
+  var cr=el('div','bt-crumb');
+  var back=el('button','btn ghost','▶ كل الأسفار');back.onclick=goHome;
+  cr.appendChild(back);
+  cr.appendChild(el('span','badge',hits.length?((capped?'أكثر من ':'')+hits.length+' آية'):'مفيش نتائج'));
+  ui.main.appendChild(cr);
+  if(!hits.length){ui.main.appendChild(el('div','bt-msg','مفيش نتيجة لـ «'+raw+'». جرّب كلمة تانية أو اكتبها من غير تشكيل.'));return}
+  var list=el('div');ui.main.appendChild(list);
+  var re=buildRe(raw),shown=0,PAGE=50,more=null;
+  function addMore(){
+    var end=Math.min(hits.length,shown+PAGE);
+    for(;shown<end;shown++)(function(h){
+      var b=h[0],c=h[1],v=h[2];
+      var t=bookData(b).c[c].v[v];
+      var x=el('button','bt-res');x.appendChild(el('b','',BOOKS[b].name+' '+(c+1)+': '+(v+1)));
+      var sp=el('span');sp.appendChild(hl(t,re));x.appendChild(sp);
+      x.onclick=function(){openChapter(b,c,v+1)};
+      list.appendChild(x)})(hits[shown]);
+    if(more){more.remove();more=null}
+    if(shown<hits.length){
+      more=el('button','btn ghost','عرض المزيد ('+(hits.length-shown)+')');more.style.width='100%';more.onclick=addMore;ui.main.appendChild(more)}
+  }
+  addMore();
+}
+function hl(text,re){
+  var f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+  while((m=re.exec(text))){
+    if(m[0]===''){re.lastIndex++;continue}
+    if(m.index>last)f.appendChild(document.createTextNode(text.slice(last,m.index)));
+    f.appendChild(el('mark','bt-hit',m[0]));last=m.index+m[0].length}
+  if(last<text.length)f.appendChild(document.createTextNode(text.slice(last)));
+  return f}
+
+/* ---------- التشغيل (أول مرة القسم يتفتح فيها) ---------- */
+function init(){
+  if(inited)return;inited=true;
+  clear(app);app.appendChild(el('div','bt-msg','جارٍ التحميل…'));
+  loadIndex().then(function(){
+    TESTS=window.BT_INDEX;BOOKS=[];
+    TESTS.forEach(function(t){t.b.forEach(function(b){BOOKS[b[0]]={id:b[0],name:b[1],ch:b[2]}})});
+    build();loadSaved();applyView();
+    if(st.b!=null&&st.c!=null)openChapter(st.b,st.c);
+    else if(st.b!=null)showChapters(st.b);
+    else goHome();
+  },function(){
+    inited=false;clear(app);
+    var m=el('div','bt-msg err','تعذّر تحميل بيانات الكتاب المقدس. تأكد إن مجلد bible-data مرفوع جنب index.html.');
+    var r=el('button','btn','🔄 حاول تاني');r.onclick=init;m.appendChild(document.createElement('br'));m.appendChild(r);app.appendChild(m);
+  });
+}
+/* زرار «الإنجيل» الموجود يفتح النص الكامل (كود القسم القديم لسه موجود زي ما هو) */
+(function(){
+  var old=document.querySelector('.nav[data-s="bible"]'),mine=document.querySelector('.nav[data-s="bibtext"]');
+  if(mine)mine.style.display='none';
+  if(old)old.addEventListener('click',function(e){e.stopImmediatePropagation();if(window.go)window.go('bibtext')},true);
+  var os=document.getElementById('s-bible');
+  if(os)new MutationObserver(function(){if(os.classList.contains('on')&&window.go)window.go('bibtext')}).observe(os,{attributes:true,attributeFilter:['class']});
+})();
+function check(){if(sec.classList.contains('on'))init()}
+new MutationObserver(check).observe(sec,{attributes:true,attributeFilter:['class']});
+check();
+})();
+
+</script>
+</body>
+</html>

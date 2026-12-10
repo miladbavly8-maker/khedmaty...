@@ -1,0 +1,66 @@
+/* ===== ثيم الكريسماس 🎄 — ملف منفصل، شيله من index.html يرجع الشكل العادي ===== */
+:root{--xred:#e63946;--xgreen:#1f8a4c;--xgold:#ffd166;--pink:#e63946;--violet:#1f8a4c;--teal:#7ee0b0;--amber:#ffd166}
+body{background:linear-gradient(160deg,#0b1d2e,#123524 55%,#3a0d16)!important;background-attachment:fixed!important}
+.blob.b1{background:#e63946}.blob.b2{background:#1f8a4c}.blob.b3{background:#ffd166}
+
+/* ثلج خفيف على الموقع كله */
+#xSnowAll{position:fixed;inset:0;pointer-events:none;z-index:2}
+
+/* سلك نور فوق */
+#xLights{position:fixed;top:0;left:0;right:0;height:34px;pointer-events:none;z-index:39;display:flex;justify-content:space-around;padding-top:env(safe-area-inset-top)}
+#xLights::before{content:"";position:absolute;top:calc(6px + env(safe-area-inset-top));left:0;right:0;height:14px;border-bottom:2px solid #2d3b2f;border-radius:0 0 50% 50%/0 0 100% 100%}
+#xLights i{position:relative;top:16px;width:10px;height:15px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:xblink 1.6s ease-in-out infinite;animation-delay:var(--d)}
+#xLights i::before{content:"";position:absolute;top:-4px;left:2px;width:6px;height:5px;background:#333;border-radius:2px}
+@keyframes xblink{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+
+/* طاقية بابا نويل على زرار القايمة */
+#menuBtn{background:linear-gradient(135deg,var(--xred),#9d1b2a)!important;overflow:visible}
+#menuBtn::after{content:"";position:absolute;top:-14px;right:-6px;width:30px;height:22px;background:linear-gradient(160deg,var(--xred),#a4161a);border-radius:60% 40% 0 0;transform:rotate(18deg);box-shadow:inset 0 -5px 0 #fff}
+#menuBtn::before{content:"";position:absolute;top:-20px;right:-12px;width:11px;height:11px;border-radius:50%;background:#fff;z-index:1}
+
+/* الترحيب */
+.hero{overflow:hidden;border-radius:28px;min-height:78vh!important;padding-bottom:110px}
+#xHeroSnow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>*:not(#xHeroSnow){position:relative;z-index:1}
+.hero .shape{display:none}
+.hero h1{background:linear-gradient(90deg,var(--xgold),#fff,var(--xred),var(--xgold))!important;-webkit-background-clip:text!important;background-clip:text!important;background-size:200% auto!important;animation:xshine 6s linear infinite}
+@keyframes xshine{to{background-position:200% center}}
+.xmerry{font-family:'Aref Ruqaa',serif;font-size:clamp(22px,5vw,34px);color:#fff;text-shadow:0 0 14px var(--xgold);margin:0}
+.xtree{width:120px;height:auto;filter:drop-shadow(0 0 18px #ffd16677)}
+.xtree .orn{animation:xblink 2s infinite}
+.xtree .star{transform-origin:60px 14px;animation:xspin 6s linear infinite}
+@keyframes xspin{50%{transform:scale(1.2) rotate(36deg)}}
+.cta{background:linear-gradient(90deg,var(--xgold),var(--xred))!important;color:#fff!important;box-shadow:0 10px 30px #e6394666!important}
+
+/* الكروت والأقسام */
+.pc::before{background:repeating-linear-gradient(90deg,var(--xred) 0 14px,#fff 14px 28px,var(--xgreen) 28px 42px,#fff 42px 56px)!important}
+.pc.done::before{background:repeating-linear-gradient(90deg,var(--xgreen) 0 14px,#fff 14px 28px)!important}
+.pc::after{content:"❄";position:absolute;bottom:6px;left:10px;font-size:22px;opacity:.07;pointer-events:none}
+.ttl h2::after{content:" 🎄";font-size:.7em}
+.btn{background:linear-gradient(90deg,#7ee0b0,#2fbf71)}
+.btn.red,.visit{background:linear-gradient(90deg,var(--xgold),var(--xred))!important;color:#fff!important}
+#side{background:linear-gradient(180deg,rgba(18,53,36,.96),rgba(40,10,18,.96))!important}
+.brand h2{color:var(--xgold)!important}
+.brand h2::after{content:" 🎄"}
+.nav.on{box-shadow:inset -4px 0 0 var(--xred)!important}
+.stat{border-color:#ffd16644}
+#mbody{background:linear-gradient(160deg,#123524,#2a0c14)!important;border-color:#ffd16655!important}
+#mbody h2::before{content:"🎁 ";font-size:.8em}
+#auth{background:linear-gradient(160deg,#0b1d2e,#123524 60%,#3a0d16)!important}
+.acr{animation:xspin 6s linear infinite}
+#toast{background:linear-gradient(90deg,var(--xgreen),var(--xred))!important}
+.pitch{background:repeating-linear-gradient(0deg,#e8f4f8 0 60px,#d6ebf2 60px 120px)!important}
+.pitch .pl b{color:#1a1040;text-shadow:none}.pitch .pl small{color:#a4161a}
+.pitch::after{content:"⛄";position:absolute;bottom:8px;left:12px;font-size:34px}
+.garden{background:linear-gradient(180deg,#1c2f4a 0,#3d5a80 110px,#eef6fb 110px,#d8e9f2 60%,#c3dbe8 100%)!important}
+.garden::before{background:#f1f5ff!important;box-shadow:0 0 30px 8px #dfe8ff!important}
+.gempty{color:#1c2f4a!important;text-shadow:none!important}
+#cb-btn{background:linear-gradient(135deg,var(--xred),var(--xgreen))!important}
+#cb-btn::after{content:"🎅";position:absolute;top:-12px;right:-6px;font-size:20px}
+@media(prefers-reduced-motion:reduce){#xSnowAll{display:none}}
+
+/* ألوان الكريسماس لبانر عيد الميلاد */
+.bdreg{background:linear-gradient(135deg,rgba(255,209,102,.2),rgba(230,57,70,.24) 55%,rgba(31,138,76,.3));box-shadow:0 12px 34px rgba(230,57,70,.22)}
+.bdr{background:rgba(11,29,46,.6)}
+.bdr .bav{box-shadow:0 0 0 3px rgba(255,209,102,.25),0 6px 16px rgba(230,57,70,.35)}
+.gobtn{box-shadow:0 6px 16px rgba(230,57,70,.35)}
